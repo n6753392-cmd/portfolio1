@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bhavana's futuristic 3D portfolio — an immersive antigravity experience exploring projects, skills, and creative work in a zero-gravity universe.">
+    <title>Bhavana — Antigravity Portfolio</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-ring"></div>
+            <div class="loader-ring delay"></div>
+            <div class="loader-ring delay2"></div>
+            <p class="loader-text">Entering the <span class="neon-text">Universe</span></p>
+            <div class="loader-progress">
+                <div class="loader-progress-bar" id="loaderBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Advanced Cursor -->
+    <div id="cursor-wrapper">
+        <div id="cursor-dot"></div>
+        <div id="cursor-ring">
+            <div class="ring-part top"></div>
+            <div class="ring-part bottom"></div>
+            <div class="ring-part left"></div>
+            <div class="ring-part right"></div>
+        </div>
+        <div id="cursor-crosshair">
+            <div class="cross-line x"></div>
+            <div class="cross-line y"></div>
+        </div>
+    </div>
+
+    <!-- Three.js Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="nav-logo">
+            <span class="logo-bracket">[</span>
+            <span class="logo-name">N</span>
+            <span class="logo-bracket">]</span>
+        </div>
+        <div class="nav-links">
+            <a href="#landing" class="nav-link active" data-section="0">Home</a>
+            <a href="#about" class="nav-link" data-section="1">About</a>
+            <a href="#projects" class="nav-link" data-section="2">Projects</a>
+            <a href="#skills" class="nav-link" data-section="3">Skills</a>
+            <a href="#contact" class="nav-link" data-section="4">Contact</a>
+        </div>
+        <div class="nav-indicator"></div>
+    </nav>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress">
+        <div class="progress-fill"></div>
+    </div>
+
+    <!-- Section Indicator -->
+    <div id="section-dots">
+        <div class="dot active" data-section="0"></div>
+        <div class="dot" data-section="1"></div>
+        <div class="dot" data-section="2"></div>
+        <div class="dot" data-section="3"></div>
+        <div class="dot" data-section="4"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="content">
+        <!-- Section 0: Landing -->
+        <section id="landing" class="section" data-index="0">
+            <div class="landing-content">
+                <div class="landing-greeting">
+                    <span class="greeting-line"></span>
+                    <span class="greeting-text">Welcome to my universe</span>
+                    <span class="greeting-line"></span>
+                </div>
+                <h1 class="landing-name">
+                    <span class="name-char" style="--i:0">B</span>
+                    <span class="name-char" style="--i:1">H</span>
+                    <span class="name-char" style="--i:2">A</span>
+                    <span class="name-char" style="--i:3">V</span>
+                    <span class="name-char" style="--i:4">A</span>
+                    <span class="name-char" style="--i:5">N</span>
+                    <span class="name-char" style="--i:6">A</span>
+                </h1>
+                <div class="landing-title">
+                    <span class="title-word">Full-Stack</span>
+                    <span class="title-divider">◆</span>
+                    <span class="title-word">Developer</span>
+                    <span class="title-divider">◆</span>
+                    <span class="title-word">Creator</span>
+                </div>
+                <div class="landing-cta">
+                    <button class="cta-btn" id="explore-btn">
+                        <span class="cta-text">Explore</span>
+                        <span class="cta-icon">↓</span>
+                        <div class="cta-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: About -->
+        <section id="about" class="section" data-index="1">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2 class="section-title">About Me</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-card glass-card" data-tilt>
+                    <div class="card-icon">👨‍💻</div>
+                    <h3>Who I Am</h3>
+                    <p>A passionate developer floating through the digital cosmos, crafting immersive web experiences and solving complex problems with elegant code. I believe in building software that feels alive.</p>
+                </div>
+                <div class="about-card glass-card" data-tilt>
+                    <div class="card-icon">🚀</div>
+                    <h3>What I Do</h3>
+                    <p>Full-stack development with a love for interactive frontends and robust backends. From real-time applications to 3D web experiences, I turn ideas into pixel-perfect reality.</p>
+                </div>
+                <div class="about-card glass-card" data-tilt>
+                    <div class="card-icon">🎯</div>
+                    <h3>My Mission</h3>
+                    <p>To push the boundaries of what's possible on the web. I'm constantly exploring new technologies, frameworks, and creative techniques to build the future of digital interaction.</p>
+                </div>
+                <div class="about-card glass-card" data-tilt>
+                    <div class="card-icon">⚡</div>
+                    <h3>Interests</h3>
+                    <p>WebGL & 3D graphics, AI/ML applications, open-source contribution, creative coding, and exploring the intersection of technology and art.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Projects -->
+        <section id="projects" class="section" data-index="2">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2 class="section-title">Projects</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card glass-card" data-project="0">
+                    <div class="project-preview">
+                        <div class="project-cube">
+                            <div class="cube-face front"></div>
+                            <div class="cube-face back"></div>
+                            <div class="cube-face left"></div>
+                            <div class="cube-face right"></div>
+                            <div class="cube-face top"></div>
+                            <div class="cube-face bottom"></div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Web App</span>
+                        <h3 class="project-title">BloodLink Portal</h3>
+                        <p class="project-desc">A full-stack blood donation platform connecting donors with seekers in real-time. Features live request boards and verified contact flows.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">View Live ↗</a>
+                            <a href="#" class="project-link">Source ↗</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card glass-card" data-project="1">
+                    <div class="project-preview">
+                        <div class="project-cube" style="--cube-color: #00f5d4;">
+                            <div class="cube-face front"></div>
+                            <div class="cube-face back"></div>
+                            <div class="cube-face left"></div>
+                            <div class="cube-face right"></div>
+                            <div class="cube-face top"></div>
+                            <div class="cube-face bottom"></div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">3D Experience</span>
+                        <h3 class="project-title">Antigravity Portfolio</h3>
+                        <p class="project-desc">This very website — a Three.js-powered immersive portfolio with floating 3D elements, particle systems, and zero-gravity interactions.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">View Live ↗</a>
+                            <a href="#" class="project-link">Source ↗</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card glass-card" data-project="2">
+                    <div class="project-preview">
+                        <div class="project-cube" style="--cube-color: #f72585;">
+                            <div class="cube-face front"></div>
+                            <div class="cube-face back"></div>
+                            <div class="cube-face left"></div>
+                            <div class="cube-face right"></div>
+                            <div class="cube-face top"></div>
+                            <div class="cube-face bottom"></div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">AI / ML</span>
+                        <h3 class="project-title">Neural Canvas</h3>
+                        <p class="project-desc">An AI-powered creative tool that generates artwork from text prompts, combining deep learning models with an intuitive web interface.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">View Live ↗</a>
+                            <a href="#" class="project-link">Source ↗</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card glass-card" data-project="3">
+                    <div class="project-preview">
+                        <div class="project-cube" style="--cube-color: #ffd60a;">
+                            <div class="cube-face front"></div>
+                            <div class="cube-face back"></div>
+                            <div class="cube-face left"></div>
+                            <div class="cube-face right"></div>
+                            <div class="cube-face top"></div>
+                            <div class="cube-face bottom"></div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Real-Time</span>
+                        <h3 class="project-title">Pulse Chat</h3>
+                        <p class="project-desc">A WebSocket-powered real-time messaging app with end-to-end encryption, read receipts, and a sleek dark-mode interface.</p>
+                        <div class="project-links">
+                            <a href="#" class="project-link">View Live ↗</a>
+                            <a href="#" class="project-link">Source ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Skills -->
+        <section id="skills" class="section" data-index="3">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2 class="section-title">Skills & Mastery</h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="skills-layout">
+                <!-- 3D Orbit Visualization -->
+                <div class="skills-orbit-container">
+                    <div class="orbit-core">
+                        <div class="core-inner"></div>
+                        <span class="core-text">CORE</span>
+                        <div class="core-pulse"></div>
+                        <div class="core-pulse delay"></div>
+                    </div>
+                    
+                    <!-- Orbit Ring 1 -->
+                    <div class="orbit-ring ring-1">
+                        <div class="skill-node" data-skill="JavaScript" data-level="95" data-desc="Advanced ES6+, Async programming, DOM manipulation, and performance optimization." style="--angle: 0deg;"><span>JS</span></div>
+                        <div class="skill-node" data-skill="Python" data-level="90" data-desc="Data structures, OOP, scripting, backend development, and AI/ML libraries." style="--angle: 90deg;"><span>PY</span></div>
+                        <div class="skill-node" data-skill="TypeScript" data-level="85" data-desc="Static typing, interfaces, generics, and large-scale application architecture." style="--angle: 180deg;"><span>TS</span></div>
+                        <div class="skill-node" data-skill="HTML/CSS" data-level="98" data-desc="Semantic markup, modern layout modules (Flexbox/Grid), and advanced animations." style="--angle: 270deg;"><span>H5</span></div>
+                    </div>
+                    
+                    <!-- Orbit Ring 2 -->
+                    <div class="orbit-ring ring-2">
+                        <div class="skill-node" data-skill="React" data-level="92" data-desc="Functional components, Hooks, Context API, Redux, and Next.js integration." style="--angle: 45deg;"><span>⚛️</span></div>
+                        <div class="skill-node" data-skill="Node.js" data-level="88" data-desc="REST APIs, Express, WebSockets, Streams, and microservices architecture." style="--angle: 135deg;"><span>NJ</span></div>
+                        <div class="skill-node" data-skill="Flask/Django" data-level="85" data-desc="Python web frameworks, ORM integrations, and secure backend architectures." style="--angle: 225deg;"><span>FL</span></div>
+                        <div class="skill-node" data-skill="Three.js" data-level="80" data-desc="WebGL, 3D scenes, custom shaders, and interactive immersive web experiences." style="--angle: 315deg;"><span>3D</span></div>
+                    </div>
+                    
+                    <!-- Orbit Ring 3 -->
+                    <div class="orbit-ring ring-3">
+                        <div class="skill-node" data-skill="MongoDB" data-level="85" data-desc="NoSQL database design, aggregation pipelines, and performance tuning." style="--angle: 60deg;"><span>DB</span></div>
+                        <div class="skill-node" data-skill="Git" data-level="90" data-desc="Version control, branching strategies, CI/CD pipelines, and collaboration." style="--angle: 150deg;"><span>GI</span></div>
+                        <div class="skill-node" data-skill="Docker" data-level="82" data-desc="Containerization, Docker Compose, environment standardization, and deployment." style="--angle: 240deg;"><span>DK</span></div>
+                        <div class="skill-node" data-skill="AWS" data-level="75" data-desc="Cloud infrastructure, S3, EC2, Lambda, and serverless architectures." style="--angle: 330deg;"><span>☁️</span></div>
+                    </div>
+                </div>
+
+                <!-- Skill Details Panel -->
+                <div class="skill-detail-panel glass-card">
+                    <div class="detail-placeholder" id="detailPlaceholder">
+                        <div class="placeholder-icon">📡</div>
+                        <p>Hover over a skill node to establish neural link and display telemetry data.</p>
+                    </div>
+                    <div class="detail-content hidden" id="detailContent">
+                        <div class="detail-header">
+                            <h3 id="detailTitle">Skill Name</h3>
+                            <div class="detail-level-text"><span id="detailPercentage">0</span>%</div>
+                        </div>
+                        <div class="detail-progress">
+                            <div class="progress-track">
+                                <div class="progress-fill" id="detailBar"></div>
+                            </div>
+                        </div>
+                        <div class="detail-body">
+                            <h4 class="detail-subtitle">SYSTEM LOG</h4>
+                            <p id="detailDesc">Skill description goes here...</p>
+                        </div>
+                        <div class="detail-glow" id="detailGlow"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-tooltip" id="skillTooltip"></div>
+        </section>
+
+        <!-- Section 4: Contact -->
+        <section id="contact" class="section" data-index="4">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2 class="section-title">Comm Station</h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="advanced-contact-container">
+                <!-- Status Readout -->
+                <div class="comm-status glass-card">
+                    <div class="status-header">SYSTEM UPLINK</div>
+                    <div class="status-indicator">
+                        <span class="pulse-dot"></span>
+                        <span class="status-text">SECURE CONNECTION ESTABLISHED</span>
+                    </div>
+                    <div class="status-details">
+                        <div class="stat-row"><span>LATENCY:</span> <span class="stat-value" id="latency-val">12ms</span></div>
+                        <div class="stat-row"><span>ENCRYPTION:</span> <span class="stat-value">AES-256</span></div>
+                        <div class="stat-row"><span>SIGNAL:</span> <span class="stat-value signal-bars"><i class="bar on"></i><i class="bar on"></i><i class="bar on"></i><i class="bar off"></i></span></div>
+                    </div>
+                </div>
+
+                <!-- Main Form -->
+                <div class="contact-form glass-card holographic-advanced" id="contactFormContainer">
+                    <div class="form-corner top-left"></div>
+                    <div class="form-corner top-right"></div>
+                    <div class="form-corner bottom-left"></div>
+                    <div class="form-corner bottom-right"></div>
+                    
+                    <h3 class="form-title glitch-text" data-text="TRANSMIT MESSAGE">TRANSMIT MESSAGE</h3>
+                    
+                    <form id="contactForm">
+                        <div class="cyber-input-group">
+                            <input type="text" id="contactName" name="name" required autocomplete="off" placeholder=" ">
+                            <label for="contactName">IDENTIFICATION (NAME)</label>
+                            <div class="input-scanner"></div>
+                        </div>
+                        <div class="cyber-input-group">
+                            <input type="email" id="contactEmail" name="email" required autocomplete="off" placeholder=" ">
+                            <label for="contactEmail">ROUTING ADDRESS (EMAIL)</label>
+                            <div class="input-scanner"></div>
+                        </div>
+                        <div class="cyber-input-group">
+                            <textarea id="contactMessage" name="message" rows="4" required placeholder=" "></textarea>
+                            <label for="contactMessage">PAYLOAD (MESSAGE)</label>
+                            <div class="input-scanner"></div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="cyber-btn" id="submitBtn">
+                                <span class="btn-glitch-layer"></span>
+                                <span class="btn-text">INITIALIZE LAUNCH</span>
+                                <span class="btn-icon">⚡</span>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="form-sent" id="formSent">
+                        <div class="sent-animation">
+                            <div class="ring r1"></div>
+                            <div class="ring r2"></div>
+                            <div class="check-mark">✓</div>
+                        </div>
+                        <p class="sent-text">PAYLOAD DELIVERED</p>
+                        <p class="sent-subtext">Awaiting response sequence...</p>
+                    </div>
+                </div>
+
+                <!-- Links Grid -->
+                <div class="contact-links-grid">
+                    <a href="mailto:hello@bhavana.dev" class="cyber-link-card" data-tilt>
+                        <div class="card-bg-glow"></div>
+                        <span class="link-icon">📧</span>
+                        <span class="link-title">EMAIL</span>
+                        <span class="link-desc">hello@bhavana.dev</span>
+                    </a>
+                    <a href="#" class="cyber-link-card" data-tilt>
+                        <div class="card-bg-glow"></div>
+                        <span class="link-icon">🌐</span>
+                        <span class="link-title">GITHUB</span>
+                        <span class="link-desc">github.com/bhavana</span>
+                    </a>
+                    <a href="#" class="cyber-link-card" data-tilt>
+                        <div class="card-bg-glow"></div>
+                        <span class="link-icon">💼</span>
+                        <span class="link-title">LINKEDIN</span>
+                        <span class="link-desc">/in/bhavana</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Audio Toggle -->
+    <button id="audio-toggle" class="glass-card" title="Toggle ambient sound">
+        <span class="audio-icon">🔇</span>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
